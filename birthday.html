@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Huỳnh Bảo Trân</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    text-align: center;
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+/* bánh */
+.cake {
+    margin-top: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+.cake img {
+    width: 320px;
+    filter: sepia(1) saturate(5) hue-rotate(300deg) brightness(1.2);
+}
+
+/* chữ */
+.message {
+    font-size: 38px;
+    margin-top: 20px;
+    font-weight: bold;
+
+    background: linear-gradient(45deg, #ff3399, #ff66cc, #ffcc00, #66ccff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 
+        0 0 10px rgba(255, 105, 180, 0.7),
+        0 0 20px rgba(255, 0, 128, 0.6),
+        0 0 30px rgba(255, 204, 0, 0.6);
+
+    animation: colorShift 4s linear infinite;
+}
+
+@keyframes colorShift {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* nến */
+.flame {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: orange;
+    border-radius: 50%;
+    animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scale(1); opacity: 0.8;}
+    to { transform: scale(1.5); opacity: 1;}
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cake">
+    <img src="https://hinhnen4k.com/wp-content/uploads/2023/04/tranh-to-mau-banh-sinh-nhat-1.jpg">
+    <div class="flame" style="top:100px; left:48%;"></div>
+    <div class="flame" style="top:100px; left:52%;"></div>
+</div>
+
+<div class="message">
+    🎉 Happy Birthday Huỳnh Bảo Trân 🎉
+</div>
+
+<audio id="boom" src="https://www.soundjay.com/explosion/explosion-01.mp3"></audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function firework(x, y) {
+    let sound = document.getElementById("boom");
+    sound.currentTime = 0;
+    sound.play();
+
+    for (let i = 0; i < 80; i++) {
+        particles.push({
+            x: x,
+            y: y,
+            dx: (Math.random() - 0.5) * 8,
+            dy: (Math.random() - 0.5) * 8,
+            life: 100
+        });
+    }
+}
+
+function draw() {
+    ctx.fillStyle = "rgba(255,255,255,0.2)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, i) => {
+        p.x += p.dx;
+        p.y += p.dy;
+        p.life--;
+
+        ctx.fillStyle = "hsl(" + Math.random()*360 + ",100%,50%)";
+        ctx.fillRect(p.x, p.y, 3, 3);
+
+        if (p.life <= 0) particles.splice(i, 1);
+    });
+
+    requestAnimationFrame(draw);
+}
+
+setInterval(() => {
+    firework(Math.random()*canvas.width, Math.random()*canvas.height/2);
+}, 700);
+
+window.onclick = e => firework(e.clientX, e.clientY);
+
+draw();
+</script>
+
+</body>
+</html>
